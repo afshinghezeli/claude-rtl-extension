@@ -142,6 +142,19 @@ describe('DirectionEngine', () => {
     expect(p.hasAttribute('data-crtl')).toBe(false);
   });
 
+  it('marks blocks whose page dir is already right, so content.css applies', () => {
+    // claude.ai sets dir="rtl" itself on some blocks (with unicode-bidi: plaintext).
+    document.body.innerHTML = `
+      <div class="standard-markdown"><ul dir="rtl"><li id="li" dir="rtl">Stripe هر سه فروش رو به webhook فرستاده</li></ul></div>`;
+    engine.start('auto');
+    const li = document.getElementById('li');
+    expect(li.getAttribute('data-crtl')).toBe('rtl');
+
+    engine.stop();
+    expect(li.getAttribute('dir')).toBe('rtl');
+    expect(li.hasAttribute('data-crtl')).toBe(false);
+  });
+
   it('re-applies when the page rewrites dir (e.g. a React re-render while streaming)', async () => {
     document.body.innerHTML = `
       <div class="standard-markdown"><p id="p" dir="ltr">Claude یک دستیار هوش مصنوعی است</p></div>`;

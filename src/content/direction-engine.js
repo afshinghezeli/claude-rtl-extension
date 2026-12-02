@@ -169,7 +169,12 @@ export class DirectionEngine {
 
     const current = el.getAttribute('dir');
     const target = next ?? (original || null);
-    if (target === current) return false;
+    if (target === current) {
+      // The page already has the right `dir`; still mark it as ours, so
+      // content.css applies (e.g. `unicode-bidi: isolate` over plaintext).
+      if (next && !managed) el.setAttribute(MANAGED_ATTR, original);
+      return false;
+    }
 
     if (next) {
       el.setAttribute('dir', next);

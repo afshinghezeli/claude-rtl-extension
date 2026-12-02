@@ -20,7 +20,11 @@
 /* Direction                                                           */
 /* ------------------------------------------------------------------ */
 
-html.crtl-on :is(p, li, h1, h2, h3, h4, h5, h6, blockquote, th, td, dt, dd)[data-crtl] {
+/* `isolate` beats any `unicode-bidi: plaintext` from the page: plaintext makes
+   the browser ignore `dir` and use the first strong character instead, so a
+   Persian line starting with an English word would be laid out LTR. */
+html.crtl-on :is(p, li, ul, ol, h1, h2, h3, h4, h5, h6, blockquote, th, td, dt, dd)[data-crtl] {
+  unicode-bidi: isolate !important;
   text-align: start;
 }
 
@@ -34,8 +38,8 @@ html.crtl-on :is(ul, ol)[data-crtl][dir='rtl'] {
 /* LTR items of an RTL list keep their bullet on the right; `plaintext` lets
    their words and punctuation still be ordered as LTR text. Only applied to
    items detected as LTR: on RTL items it would reapply the first-strong rule. */
-html.crtl-on li[data-crtl-ltr-item] {
-  unicode-bidi: plaintext;
+html.crtl-on li[data-crtl][data-crtl-ltr-item] {
+  unicode-bidi: plaintext !important;
   text-align: right;
 }
 

@@ -46,7 +46,10 @@ otherwise, or `null` when there are no letters.
   word). Inside message roots (`MESSAGE_ROOT_SELECTOR`) that value is
   overridden; elsewhere only `dir="auto"` is, and explicit page values are
   respected. Managed elements carry `data-crtl="<original dir>"`, so `stop()`
-  restores the page exactly.
+  restores the page exactly. Blocks whose page `dir` already matches are
+  marked too, because claude.ai also styles them with
+  `unicode-bidi: plaintext` (which ignores `dir`); `content.css` forces
+  `unicode-bidi: isolate` on every managed block.
 - A `MutationObserver` (childList, characterData and the `dir` attribute)
   queues affected blocks and their block ancestors. Watching `dir` lets us
   re-apply when React rewrites it mid-stream; applying is idempotent, so our

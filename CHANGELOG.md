@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-02
+
+### Fixed
+
+- Persian/Arabic list items and paragraphs starting with an English word
+  (e.g. "«Pro View» …", "Stripe …") were laid out left-to-right with words
+  in the wrong order: claude.ai's `unicode-bidi: plaintext` style overrode
+  the direction set by the extension.
+
 ## [1.0.1] - 2026-11-28
 
 ### Fixed
@@ -36,6 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Keyboard shortcut <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> and an "OFF" badge.
 - Settings popup in English and Persian, light and dark themes.
 
-[Unreleased]: https://github.com/afshinghezeli/claude-rtl-extension/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/afshinghezeli/claude-rtl-extension/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/afshinghezeli/claude-rtl-extension/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/afshinghezeli/claude-rtl-extension/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/afshinghezeli/claude-rtl-extension/releases/tag/v1.0.0
